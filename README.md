@@ -1,45 +1,31 @@
 # Photo Review Web
 
-Sitio estático para buscar fotos idénticas o visualmente parecidas. El análisis ocurre en el navegador de cada visitante. La página no envía archivos a Vercel: solo sirve HTML, CSS y JavaScript.
+A static web app for finding exact photo copies and visually similar images. The analysis runs in each visitor's browser; the site serves only HTML, CSS, and JavaScript. Photo files are not uploaded to Vercel.
 
-## Publicar en Vercel sin GitHub (CLI)
+## Deploy with GitHub and Vercel
 
-1. Extraé esta carpeta en tu PC.
-2. Instalá Node.js LTS, que incluye npm.
-3. Abrí PowerShell en la carpeta PhotoReviewWeb.
-4. Instalá Vercel CLI:
+1. Push this project to a GitHub repository.
+2. In Vercel, choose Add New → Project and import the repository.
+3. Select Other as the framework preset. Leave the build command empty and serve the project root.
+4. Deploy. New commits pushed to the production branch trigger a new deployment.
 
-       npm install --global vercel
+## Use the app
 
-5. Iniciá sesión y crea una URL de prueba:
+1. Open the HTTPS site.
+2. Select a folder or choose image files manually.
+3. Choose a similarity sensitivity and select Analyze images.
+4. Compare candidate pairs. You can stop an active scan, record keep/discard decisions, mark candidates by folder, and export a decisions CSV.
+5. Import the CSV later after selecting the same folder again.
 
-       vercel
+The app reads one file at a time. SHA-256 is used for exact copies with matching file sizes; a 64-bit difference hash finds visual candidates. Processing time depends on the computer and browser. The Stop analysis button cancels between files and during candidate comparison; it waits for the current browser file operation to finish.
 
-   Respondé las preguntas para crear el proyecto. Vercel detecta el sitio estático; no necesita comando de build ni dependencias.
-6. Abrí la URL de vista previa, elegí una carpeta pequeña y revisá que la página funcione.
-7. Cuando quieras publicarla:
+## Compatibility
 
-       vercel --prod
+Visual matching uses createImageBitmap and Canvas. HEIC decoding depends on browser support; files the browser cannot decode are listed in an unreadable-files CSV. Similarity sensitivity ranges from 3 to 7 bits out of 64.
 
-Vercel mostrará la URL pública. La guía oficial permite desplegar con CLI o conectar un repositorio Git. Para futuras actualizaciones, puedes volver a ejecutar vercel --prod o conectar GitHub desde el Dashboard.
+The app never deletes or modifies originals. The repository contains no photos, scan results, or credentials.
 
-## Cómo usar la página
+## Files
 
-1. Abrí la URL HTTPS.
-2. Seleccioná una carpeta con el botón de carpeta. También podés elegir archivos manualmente.
-3. Ajustá la sensibilidad y pulsá Analizar imágenes.
-4. Revisá los pares y exportá el CSV de decisiones para conservar el progreso.
-
-El selector de carpeta entrega los archivos al código de la página dentro del navegador. El navegador lee una imagen por vez para calcular SHA-256 (solo tamaños repetidos) y una huella visual. El contenido no se envía al servidor. El rendimiento depende de la PC y del navegador.
-
-## Compatibilidad
-
-El análisis visual usa createImageBitmap y Canvas. La lectura de HEIC depende de si el navegador puede decodificar ese formato; los archivos incompatibles aparecen en el CSV de errores. El umbral de similitud va de 3 a 7 bits de diferencia en una huella de 64 bits.
-
-El sitio no borra archivos. Solo exporta decisiones a CSV. Podés importar una exportación después de volver a seleccionar la misma carpeta.
-
-## Archivos
-
-- index.html, styles.css, app.js: sitio web estático.
-- vercel.json: configuración mínima de rutas.
-- No se incluyen fotos, dependencias, ni claves.
+- index.html, styles.css, app.js: static web app.
+- vercel.json: minimal Vercel configuration.
